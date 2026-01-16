@@ -8,7 +8,6 @@ logger.setLevel(logging.INFO)
 table_name = "Emp_Master"
 dynamo = boto3.resource('dynamodb').Table(table_name)
 
-
 def lambda_handler(event, context):
 
     method = event["httpMethod"]
@@ -33,6 +32,7 @@ def lambda_handler(event, context):
             "body": json.dumps(result["Item"])
         }
     else:
+        message = "invalid method"
         return {
             "statusCode": 400,
             "body": json.dumps({"error": message})
